@@ -1,0 +1,17 @@
+# ESP-IDF build artifacts & local secrets (Wi-Fi credentials live in sdkconfig)
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/.vscode/
+
+# Python virtual environment & bytecode
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+
+# Local scratch & OS files
+*.log
+rfid_tags.txt
+.DS_Store
+Thumbs.db

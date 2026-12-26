@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Toll Gate — Admin Panel</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Smart Toll Gate — Admin Panel</h1>
+      <p class="subtitle">Gate modes, route pricing, RFID balances &amp; live TimescaleDB telemetry</p>
+    </div>
+    <div class="topbar-actions">
+      <label class="toggle">
+        <input type="checkbox" id="autoRefresh" checked>
+        Auto-refresh (5s)
+      </label>
+      <button id="refreshBtn" class="btn">Refresh</button>
+      <a href="/docs" target="_blank" class="btn btn-secondary">API Docs</a>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <main class="container">
+    <!-- 1. Gates & Operating Mode -->
+    <section class="card">
+      <h2>Gates &amp; Operating Mode</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Gate ID</th>
+              <th>Name</th>
+              <th>Mode</th>
+              <th>Last Seen</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="devicesBody">
+            <tr><td colspan="5" class="muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- 2. Route Pricing -->
+      <section class="card">
+        <h2>Route Pricing</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entry Gate</th>
+                <th>Exit Gate</th>
+                <th>Price</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="routesBody">
+              <tr><td colspan="4" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form id="routeForm" class="inline-form">
+          <input type="number" id="routeEntry" placeholder="Entry gate ID (e.g. 1)" min="1" step="1" required>
+          <input type="number" id="routeExit" placeholder="Exit gate ID (e.g. 2)" min="1" step="1" required>
+          <input type="number" id="routePrice" placeholder="Price" step="0.01" min="0" required>
+          <button type="submit" class="btn">Save Route</button>
+        </form>
+      </section>
+
+      <!-- 3. RFID Users & Balances -->
+      <section class="card">
+        <h2>RFID Users &amp; Balances</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>RFID UID</th>
+                <th>Owner</th>
+                <th>Balance</th>
+                <th>Top Up</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="4" class="muted">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form id="userForm" class="inline-form">
+          <input type="text" id="userUid" placeholder="RFID UID (hex)" required>
+          <input type="text" id="userName" placeholder="Owner name" required>
+          <input type="number" id="userBalance" placeholder="Balance" step="0.01" min="0" value="20.00" required>
+          <button type="submit" class="btn">Save Card</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- 4. Telemetry Charts -->
+    <div class="grid-2">
+      <section class="card">
+        <h2>Gate Events (Last 24h)</h2>
+        <div class="chart-box">
+          <canvas id="eventsChart"></canvas>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-header">
+          <h2>Current Revenue</h2>
+          <span id="currentRevenue" class="revenue-total">0.00</span>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <span class="kpi-label">Paid Exits</span>
+            <strong id="paidExitsCount" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Avg Toll</span>
+            <strong id="avgToll" class="kpi-value">0.00</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Last Toll</span>
+            <strong id="lastToll" class="kpi-value">-</strong>
+          </div>
+        </div>
+        <div class="chart-box chart-box-compact">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Ultrasonic Distance Graph -->
+    <section class="card">
+      <h2>Ultrasonic Distance Sensor (Recent Readings)</h2>
+      <div class="chart-box">
+        <canvas id="distanceChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 6. Recent Telemetry Log -->
+    <section class="card">
+      <h2>Recent Telemetry Events</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Gate</th>
+              <th>Event</th>
+              <th>RFID UID</th>
+              <th>Distance (cm)</th>
+              <th>Amount</th>
+              <th>Gate State</th>
+            </tr>
+          </thead>
+          <tbody id="telemetryBody">
+            <tr><td colspan="7" class="muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

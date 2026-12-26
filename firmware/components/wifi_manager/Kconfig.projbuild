@@ -1,0 +1,11 @@
+menu "WiFi Manager Configuration"
+
+    config WIFI_MANAGER_SSID
+        string "WiFi SSID"
+        default "My_WiFi_SSID"
+
+    config WIFI_MANAGER_PASSWORD
+        string "WiFi Password"
+        default "My_WiFi_Password"
+
+endmenu
